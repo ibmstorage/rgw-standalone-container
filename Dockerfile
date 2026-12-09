@@ -42,6 +42,7 @@ RUN getent group ceph > /dev/null  || groupadd -r -g 167 ceph \
 RUN microdnf install -y --enablerepo=IBM-CEPH \
     --setopt=install_weak_deps=0 \
     ceph-rgw-standalone
+RUN microdnf install -y gdb binutils
 
 # Copy config files
 COPY docker/zgw-posix/ceph.conf /etc/ceph/ceph.conf
